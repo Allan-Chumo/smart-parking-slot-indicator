@@ -47,6 +47,13 @@ Requires Node-RED 4 with `@flowfuse/node-red-dashboard@1.37.0` and `node-red-nod
 2. Open the **SQLite database** config node and set the path to the full location of your `parking.db`.
 3. **Deploy**, then open http://localhost:1880/dashboard/page1.
 
+### Dashboard
+
+- **Live Status:** one card per slot (green = available, red = occupied, orange = sensor error) with the distance and how long the slot has been in that state, plus Available / Occupied / Total counters and an alert when the lot is full.
+- **ESP32 connection:** shows `online` / `offline` from `smartparking/system/connection`. A slot with no reading for 30 s (the ESP32 republishes every 10 s) shows **No signal** and is left out of the counts.
+- **Refresh from sensors:** publishes `REFRESH` to `smartparking/command` so the ESP32 republishes every slot.
+- **Recent Activity:** the last 10 rows of `parking_logs`, refreshed after every insert and every 30 s.
+
 ## MQTT topics
 
 | Topic | Direction | Payload |
@@ -63,7 +70,7 @@ Status values: `AVAILABLE`, `OCCUPIED`, `SENSOR_ERROR`, `UNKNOWN`. Only `AVAILAB
 | Level | What is tested | How to run |
 |---|---|---|
 | Unit: database | Schema, duplicate-status trigger, seed data, report queries | `pytest tests/unit` |
-| Unit: Node-RED | Each function node: validation, SQL building, summary counts, colours, dashboard config | `node --test tests/unit` |
+| Unit: Node-RED | Each function node: validation, SQL building, live view summary, connection status, refresh command, activity query | `node --test tests/unit/*.test.js` |
 | System integration | MQTT message -> Node-RED -> row in SQLite; duplicates and invalid/malicious messages rejected; dashboard served | `pytest tests/integration` (needs Docker) |
 | Firmware simulation | Every slot goes AVAILABLE -> OCCUPIED -> AVAILABLE with correct LEDs; 15 cm boundary; brief readings ignored | Wokwi CLI (see below) |
 
@@ -97,8 +104,9 @@ Automated tests cover each link of the chain; this checklist confirms the full c
 2. In Node-RED, the MQTT input nodes show **connected**.
 3. Set slot 1 to 10 cm: red LED on, dashboard shows slot 1 OCCUPIED in red, Occupied count increases.
 4. `SELECT * FROM parking_logs ORDER BY id DESC LIMIT 1;` shows the new OCCUPIED row.
-5. Set all three slots below 15 cm: dashboard shows the "All parking slots occupied" alert.
-6. Stop the simulation: `smartparking/system/connection` becomes `OFFLINE` (visible in an MQTT client).
+5. Set all three slots below 15 cm: dashboard shows the "All parking slots are occupied" alert.
+6. Press **Refresh from sensors**: serial shows `MQTT command on smartparking/command: REFRESH`.
+7. Stop the simulation: the dashboard shows `ESP32 offline`, and after 30 s the slots show **No signal**.
 
 ## Known limitations
 

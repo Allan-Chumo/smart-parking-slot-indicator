@@ -20,7 +20,7 @@ jobs:
       - name: Database tests
         run: pytest tests/unit -v
       - name: Node-RED function tests
-        run: node --test tests/unit
+        run: node --test tests/unit/*.test.js
 
   integration:
     name: System integration tests (MQTT -> Node-RED -> SQLite)

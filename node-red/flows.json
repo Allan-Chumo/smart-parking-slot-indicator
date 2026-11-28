@@ -10,7 +10,7 @@
     {
         "id": "7cf7b6e297d801ed",
         "type": "ui-base",
-        "name": "My Dashboard",
+        "name": "Smart Parking",
         "path": "/dashboard",
         "appIcon": "",
         "includeClientData": true,
@@ -86,11 +86,27 @@
     {
         "id": "b377f7de55d8807a",
         "type": "ui-group",
-        "name": "Parking Slots",
+        "name": "Live Status",
         "page": "210376e7bd9319a2",
-        "width": 6,
+        "width": 12,
         "height": 1,
         "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g2recentactivity",
+        "type": "ui-group",
+        "name": "Recent Activity",
+        "page": "210376e7bd9319a2",
+        "width": 12,
+        "height": 1,
+        "order": 2,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -137,30 +153,6 @@
         "mode": "RWC"
     },
     {
-        "id": "358b97bab48ab8bf",
-        "type": "ui-text",
-        "z": "cd69ce63c01563ea",
-        "group": "b377f7de55d8807a",
-        "order": 4,
-        "width": 0,
-        "height": 0,
-        "name": "Slot 1 Status Display",
-        "label": "Parking slot1",
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": true,
-        "font": "Arial,Arial,Helvetica,sans-serif",
-        "fontSize": "20",
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 900,
-        "y": 320,
-        "wires": []
-    },
-    {
         "id": "25c46e9e07ba70de",
         "type": "mqtt in",
         "z": "cd69ce63c01563ea",
@@ -177,37 +169,9 @@
         "y": 260,
         "wires": [
             [
-                "701e330603b4aef1",
                 "f636525889002bf9",
                 "86cde05d27d26821",
                 "2fe0cb81ccc2fcd2"
-            ]
-        ]
-    },
-    {
-        "id": "701e330603b4aef1",
-        "type": "change",
-        "z": "cd69ce63c01563ea",
-        "name": "Extract Slot 1 Status",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "payload.status",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 420,
-        "y": 240,
-        "wires": [
-            [
-                "ca1e8af19cf32806"
             ]
         ]
     },
@@ -245,112 +209,9 @@
         "y": 440,
         "wires": [
             [
-                "ea9d18176f68d861",
                 "14b081cbeedbaf72",
                 "86cde05d27d26821",
                 "2fe0cb81ccc2fcd2"
-            ]
-        ]
-    },
-    {
-        "id": "2c691b070a27ee27",
-        "type": "ui-text",
-        "z": "cd69ce63c01563ea",
-        "group": "b377f7de55d8807a",
-        "order": 5,
-        "width": 0,
-        "height": 0,
-        "name": "Slot 2 Status Display",
-        "label": "Parking slot2",
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": true,
-        "font": "Arial,Arial,Helvetica,sans-serif",
-        "fontSize": "20",
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 920,
-        "y": 420,
-        "wires": []
-    },
-    {
-        "id": "df88fb3416e16446",
-        "type": "ui-text",
-        "z": "cd69ce63c01563ea",
-        "group": "b377f7de55d8807a",
-        "order": 6,
-        "width": 0,
-        "height": 0,
-        "name": "Slot 3 Status Display",
-        "label": "Parking slot3",
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": true,
-        "font": "Arial,Arial,Helvetica,sans-serif",
-        "fontSize": "20",
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 920,
-        "y": 580,
-        "wires": []
-    },
-    {
-        "id": "ba8650b1c2f564a0",
-        "type": "change",
-        "z": "cd69ce63c01563ea",
-        "name": "Extract Slot 2 Status",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "payload.status",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 460,
-        "y": 360,
-        "wires": [
-            [
-                "05017598ba0cf489"
-            ]
-        ]
-    },
-    {
-        "id": "ea9d18176f68d861",
-        "type": "change",
-        "z": "cd69ce63c01563ea",
-        "name": "Extract Slot 3 Status",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "payload.status",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 480,
-        "y": 480,
-        "wires": [
-            [
-                "0f34b3092662fb96"
             ]
         ]
     },
@@ -388,7 +249,6 @@
         "y": 340,
         "wires": [
             [
-                "ba8650b1c2f564a0",
                 "b539c5543edc61b1",
                 "86cde05d27d26821",
                 "2fe0cb81ccc2fcd2"
@@ -413,71 +273,11 @@
         "wires": []
     },
     {
-        "id": "ca1e8af19cf32806",
-        "type": "function",
-        "z": "cd69ce63c01563ea",
-        "name": "Set Slot 1 Status Colour",
-        "func": "\nif (msg.payload === \"OCCUPIED\") {\n    msg.ui_update = {\n        color: \"#e53935\"\n    };\n} \nelse if (msg.payload === \"AVAILABLE\") {\n    msg.ui_update = {\n        color: \"#2e7d32\"\n    };\n}\nelse {\n    msg.ui_update = {\n        color: \"#717171\"\n    };\n}\n\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 670,
-        "y": 280,
-        "wires": [
-            [
-                "358b97bab48ab8bf"
-            ]
-        ]
-    },
-    {
-        "id": "05017598ba0cf489",
-        "type": "function",
-        "z": "cd69ce63c01563ea",
-        "name": "Set Slot 2 Status Colour",
-        "func": "\nif (msg.payload === \"OCCUPIED\") {\n    msg.ui_update = {\n        color: \"#e53935\"\n    };\n} \nelse if (msg.payload === \"AVAILABLE\") {\n    msg.ui_update = {\n        color: \"#2e7d32\"\n    };\n}\nelse {\n    msg.ui_update = {\n        color: \"#717171\"\n    };\n}\n\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 690,
-        "y": 440,
-        "wires": [
-            [
-                "2c691b070a27ee27"
-            ]
-        ]
-    },
-    {
-        "id": "0f34b3092662fb96",
-        "type": "function",
-        "z": "cd69ce63c01563ea",
-        "name": "Set Slot 3 Status Colour",
-        "func": "\nif (msg.payload === \"OCCUPIED\") {\n    msg.ui_update = {\n        color: \"#e53935\"\n    };\n} \nelse if (msg.payload === \"AVAILABLE\") {\n    msg.ui_update = {\n        color: \"#2e7d32\"\n    };\n}\nelse {\n    msg.ui_update = {\n        color: \"#717171\"\n    };\n}\n\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 710,
-        "y": 540,
-        "wires": [
-            [
-                "df88fb3416e16446"
-            ]
-        ]
-    },
-    {
         "id": "86cde05d27d26821",
         "type": "function",
         "z": "cd69ce63c01563ea",
         "name": "Parking Summary",
-        "func": "\nconst slot = Number(msg.payload.slot);\nconst status = msg.payload.status;\n\nif (![1, 2, 3].includes(slot)) {\n    return null;\n}\n\nconst states = flow.get(\"parkingStates\") || {\n    1: \"UNKNOWN\",\n    2: \"UNKNOWN\",\n    3: \"UNKNOWN\"\n};\n\nstates[slot] = status;\nflow.set(\"parkingStates\", states);\n\nconst available = Object.values(states)\n    .filter(s => s === \"AVAILABLE\").length;\n\nconst occupied = Object.values(states)\n    .filter(s => s === \"OCCUPIED\").length;\n\nconst unknown = 3 - available - occupied;\n\n\nconst alert = occupied === 3\n    ? \"⚠ Alert: All parking slots occupied!\"\n    : \"\";\n\nmsg.payload =\n    \"Total Slots: 3\\n\" +\n    \"Available: \" + available + \"\\n\" +\n    \"Occupied: \" + occupied + \"\\n\" +\n    \"Unknown: \" + unknown +\n    (alert ? \"\\n\" + alert : \"\");\n\nmsg.available = available;\nmsg.occupied = occupied;\n\nreturn msg;\n\n",
+        "func": "// Combines slot status and ESP32 connection messages into one view model\n// for the \"Live Parking View\" template.\nconst now = Date.now();\nconst slots = flow.get(\"slotStates\") || {};\nlet device = flow.get(\"deviceStatus\") || \"UNKNOWN\";\n\nif (msg.topic === \"smartparking/system/connection\") {\n    const s = String(msg.payload).trim().toUpperCase();\n    if (s !== \"ONLINE\" && s !== \"OFFLINE\") {\n        return null;\n    }\n    device = s;\n    flow.set(\"deviceStatus\", device);\n} else {\n    const data = msg.payload || {};\n    const slot = Number(data.slot);\n    if (![1, 2, 3].includes(slot)) {\n        return null;\n    }\n    const known = [\"AVAILABLE\", \"OCCUPIED\", \"SENSOR_ERROR\", \"UNKNOWN\"];\n    const status = known.includes(data.status) ? data.status : \"UNKNOWN\";\n    const distance = Number(data.distance_cm);\n    const previous = slots[slot] || {};\n    slots[slot] = {\n        status: status,\n        distance: Number.isFinite(distance) && distance >= 0 ? Math.round(distance * 10) / 10 : null,\n        updated: now,\n        // When this status started, as seen by Node-RED (heartbeats keep the original time).\n        since: previous.status === status && previous.since ? previous.since : now\n    };\n    flow.set(\"slotStates\", slots);\n    // A status message means the ESP32 is publishing, even if we missed ONLINE.\n    if (device !== \"ONLINE\") {\n        device = \"ONLINE\";\n        flow.set(\"deviceStatus\", device);\n    }\n}\n\nconst list = [1, 2, 3].map(n => Object.assign(\n    { slot: n, status: \"UNKNOWN\", distance: null, updated: null, since: null },\n    slots[n]\n));\nconst available = list.filter(s => s.status === \"AVAILABLE\").length;\nconst occupied = list.filter(s => s.status === \"OCCUPIED\").length;\n\nmsg.payload = {\n    slots: list,\n    total: 3,\n    available: available,\n    occupied: occupied,\n    unknown: 3 - available - occupied,\n    full: occupied === 3,\n    device: device,\n    generated: now\n};\nmsg.available = available;\nmsg.occupied = occupied;\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -488,83 +288,9 @@
         "y": 640,
         "wires": [
             [
-                "7443fbf013b8ba8d",
-                "eaa90e4992d39869",
-                "85d082baaa6aa6bb"
+                "t1liveparkingview"
             ]
         ]
-    },
-    {
-        "id": "7443fbf013b8ba8d",
-        "type": "ui-text",
-        "z": "cd69ce63c01563ea",
-        "group": "b377f7de55d8807a",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "name": "Parking summary",
-        "label": "Parking slot overview",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": true,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 950,
-        "y": 720,
-        "wires": []
-    },
-    {
-        "id": "eaa90e4992d39869",
-        "type": "ui-text",
-        "z": "cd69ce63c01563ea",
-        "group": "b377f7de55d8807a",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "name": "Available slots display",
-        "label": "Available parking slots",
-        "format": "{{msg.available}}",
-        "layout": "col-center",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "available",
-        "valueType": "msg",
-        "x": 940,
-        "y": 780,
-        "wires": []
-    },
-    {
-        "id": "85d082baaa6aa6bb",
-        "type": "ui-text",
-        "z": "cd69ce63c01563ea",
-        "group": "b377f7de55d8807a",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "Occupied slots display",
-        "label": "Occupied parking slots",
-        "format": "{{msg.occupied}}",
-        "layout": "col-center",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "occupied",
-        "valueType": "msg",
-        "x": 940,
-        "y": 840,
-        "wires": []
     },
     {
         "id": "7aac14b8e703fd4e",
@@ -578,7 +304,8 @@
         "y": 740,
         "wires": [
             [
-                "04b13714554a5d63"
+                "04b13714554a5d63",
+                "q1recentactivity"
             ]
         ]
     },
@@ -665,6 +392,195 @@
             [
                 "7aac14b8e703fd4e"
             ]
+        ]
+    },
+    {
+        "id": "m4connectioninput",
+        "type": "mqtt in",
+        "z": "cd69ce63c01563ea",
+        "name": "ESP32 Connection Input",
+        "topic": "smartparking/system/connection",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "c4bf36e9ddaccc60",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 820,
+        "wires": [
+            [
+                "86cde05d27d26821"
+            ]
+        ]
+    },
+    {
+        "id": "t1liveparkingview",
+        "type": "ui-template",
+        "z": "cd69ce63c01563ea",
+        "group": "b377f7de55d8807a",
+        "page": "",
+        "ui": "",
+        "name": "Live Parking View",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"sp\">\n    <div class=\"sp-head\">\n      <span class=\"sp-device\" :class=\"'sp-device-' + device.toLowerCase()\">\n        <span class=\"sp-dot\"></span>ESP32 {{ deviceLabel }}\n      </span>\n      <span class=\"sp-muted\">{{ lastUpdateText }}</span>\n    </div>\n\n    <div v-if=\"full\" class=\"sp-alert\">\n      <v-icon>mdi-alert</v-icon> All parking slots are occupied\n    </div>\n\n    <div class=\"sp-counts\">\n      <div class=\"sp-count sp-c-available\"><div class=\"sp-n\">{{ count('available') }}</div><div>Available</div></div>\n      <div class=\"sp-count sp-c-occupied\"><div class=\"sp-n\">{{ count('occupied') }}</div><div>Occupied</div></div>\n      <div class=\"sp-count\"><div class=\"sp-n\">{{ p.total }}</div><div>Total slots</div></div>\n    </div>\n\n    <div class=\"sp-slots\">\n      <div v-for=\"s in p.slots\" :key=\"s.slot\" class=\"sp-slot\" :class=\"'sp-s-' + view(s).key\">\n        <div class=\"sp-slot-top\">\n          <span class=\"sp-slot-name\">Slot {{ s.slot }}</span>\n          <span class=\"sp-badge\">{{ view(s).label }}</span>\n        </div>\n        <v-icon size=\"56\" class=\"sp-icon\">{{ view(s).icon }}</v-icon>\n        <div class=\"sp-meta\">{{ distanceText(s) }}</div>\n        <div class=\"sp-meta\">{{ ageText(s) }}</div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { now: Date.now(), timer: null };\n  },\n  computed: {\n    p() {\n      const d = (this.msg && this.msg.payload) || {};\n      return {\n        slots: d.slots || [1, 2, 3].map(n => ({ slot: n, status: 'UNKNOWN' })),\n        available: d.available || 0,\n        occupied: d.occupied || 0,\n        total: d.total || 3,\n        full: !!d.full,\n        device: d.device || 'UNKNOWN',\n        generated: d.generated || null\n      };\n    },\n    device() { return this.p.device; },\n    full() { return this.count('occupied') === this.p.total; },\n    deviceLabel() {\n      return { ONLINE: 'online', OFFLINE: 'offline' }[this.device] || 'status unknown';\n    },\n    lastUpdateText() {\n      const times = this.p.slots.map(s => s.updated || 0);\n      const last = Math.max.apply(null, times);\n      return last ? 'Last reading ' + this.ago(last) : 'Waiting for sensor data...';\n    }\n  },\n  mounted() {\n    this.timer = setInterval(() => { this.now = Date.now(); }, 1000);\n  },\n  unmounted() {\n    clearInterval(this.timer);\n  },\n  methods: {\n    // Counted in the browser so readings that have gone stale stop counting.\n    count(key) {\n      return this.p.slots.filter(s => this.view(s).key === key).length;\n    },\n    stale(s) {\n      // The ESP32 republishes every 10 s, so 30 s of silence means the reading is old.\n      return !!s.updated && this.now - s.updated > 30000;\n    },\n    view(s) {\n      if (this.stale(s)) return { key: 'stale', label: 'No signal', icon: 'mdi-wifi-off' };\n      return {\n        AVAILABLE: { key: 'available', label: 'Available', icon: 'mdi-parking' },\n        OCCUPIED: { key: 'occupied', label: 'Occupied', icon: 'mdi-car' },\n        SENSOR_ERROR: { key: 'error', label: 'Sensor error', icon: 'mdi-alert-circle-outline' }\n      }[s.status] || { key: 'unknown', label: 'Unknown', icon: 'mdi-help-circle-outline' };\n    },\n    distanceText(s) {\n      return s.distance === null || s.distance === undefined ? 'Distance: --' : 'Distance: ' + s.distance + ' cm';\n    },\n    ageText(s) {\n      if (!s.updated) return 'No reading yet';\n      if (this.stale(s)) return 'Last reading ' + this.ago(s.updated);\n      return (s.status === 'OCCUPIED' ? 'Occupied for ' : s.status === 'AVAILABLE' ? 'Free for ' : 'For ') + this.duration(s.since);\n    },\n    duration(t) {\n      const sec = Math.max(0, Math.round((this.now - t) / 1000));\n      if (sec < 60) return sec + ' s';\n      const min = Math.floor(sec / 60);\n      if (min < 60) return min + ' min';\n      return Math.floor(min / 60) + ' h ' + (min % 60) + ' min';\n    },\n    ago(t) {\n      return this.duration(t) + ' ago';\n    }\n  }\n};\n</script>\n\n<style>\n.sp { width: 100%; font-family: inherit; }\n.sp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }\n.sp-muted { color: #6b6b76; font-size: 0.9rem; }\n.sp-device { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; background: #eeeef2; color: #55555f; }\n.sp-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }\n.sp-device-online { background: #e6f4ea; color: #2e7d32; }\n.sp-device-offline { background: #fdecea; color: #c62828; }\n.sp-alert { display: flex; align-items: center; gap: 8px; padding: 10px 14px; margin-bottom: 12px; border-radius: 6px; background: #e53935; color: #fff; font-weight: 600; }\n.sp-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }\n.sp-count { padding: 12px; border-radius: 6px; background: #f4f4f7; text-align: center; color: #55555f; }\n.sp-n { font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: #1f1f24; }\n.sp-c-available .sp-n { color: #2e7d32; }\n.sp-c-occupied .sp-n { color: #e53935; }\n.sp-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }\n.sp-slot { padding: 14px; border-radius: 8px; border: 2px solid #d9d9e0; background: #fafafb; text-align: center; }\n.sp-slot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }\n.sp-slot-name { font-weight: 700; font-size: 1.1rem; }\n.sp-badge { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #fff; background: #8a8a94; }\n.sp-icon { margin: 6px 0; color: #8a8a94; }\n.sp-meta { color: #55555f; font-size: 0.9rem; }\n.sp-s-available { border-color: #2e7d32; background: #f1f8f2; }\n.sp-s-available .sp-badge { background: #2e7d32; }\n.sp-s-available .sp-icon { color: #2e7d32; }\n.sp-s-occupied { border-color: #e53935; background: #fdf1f0; }\n.sp-s-occupied .sp-badge { background: #e53935; }\n.sp-s-occupied .sp-icon { color: #e53935; }\n.sp-s-error { border-color: #ef6c00; background: #fff5eb; }\n.sp-s-error .sp-badge { background: #ef6c00; }\n.sp-s-error .sp-icon { color: #ef6c00; }\n.sp-s-stale { border-style: dashed; }\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 940,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b1refreshbutton",
+        "type": "ui-button",
+        "z": "cd69ce63c01563ea",
+        "group": "b377f7de55d8807a",
+        "name": "Refresh Button",
+        "label": "Refresh from sensors",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "Ask the ESP32 to republish every slot",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "refresh",
+        "iconPosition": "left",
+        "payload": "REFRESH",
+        "payloadType": "str",
+        "topic": "smartparking/command",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 140,
+        "y": 900,
+        "wires": [
+            [
+                "o1commandoutput"
+            ]
+        ]
+    },
+    {
+        "id": "o1commandoutput",
+        "type": "mqtt out",
+        "z": "cd69ce63c01563ea",
+        "name": "ESP32 Command Output",
+        "topic": "smartparking/command",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "c4bf36e9ddaccc60",
+        "x": 400,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "i2recentactivity",
+        "type": "inject",
+        "z": "cd69ce63c01563ea",
+        "name": "Refresh recent activity",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 980,
+        "wires": [
+            [
+                "q1recentactivity"
+            ]
+        ]
+    },
+    {
+        "id": "q1recentactivity",
+        "type": "function",
+        "z": "cd69ce63c01563ea",
+        "name": "Query Recent Activity",
+        "func": "// Runs on start, every 30 s and after each database write.\nreturn { topic: \"SELECT timestamp AS \\\"Time\\\", 'Slot ' || slot AS \\\"Slot\\\", status AS \\\"Status\\\", printf('%.1f cm', distance_cm) AS \\\"Distance\\\" FROM parking_logs ORDER BY id DESC LIMIT 10;\", payload: [] };\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 980,
+        "wires": [
+            [
+                "s2recentactivity"
+            ]
+        ]
+    },
+    {
+        "id": "s2recentactivity",
+        "type": "sqlite",
+        "z": "cd69ce63c01563ea",
+        "mydb": "c06f58ba20dd9c39",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Recent Activity Query",
+        "x": 680,
+        "y": 980,
+        "wires": [
+            [
+                "u1recentactivity"
+            ]
+        ]
+    },
+    {
+        "id": "u1recentactivity",
+        "type": "ui-table",
+        "z": "cd69ce63c01563ea",
+        "group": "g2recentactivity",
+        "name": "Recent Activity Table",
+        "label": "Last 10 status changes",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "maxrows": 10,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "x": 930,
+        "y": 980,
+        "wires": [
+            []
         ]
     },
     {

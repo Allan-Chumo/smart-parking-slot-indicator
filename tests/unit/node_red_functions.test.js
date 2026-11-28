@@ -1,5 +1,5 @@
 // Unit tests for the JavaScript inside the Node-RED function nodes.
-// Run with: node --test tests/unit
+// Run with: node --test tests/unit/*.test.js
 const { test } = require("node:test");
 const assert = require("node:assert");
 const path = require("node:path");
@@ -13,7 +13,7 @@ function makeFunction(name) {
   const store = {};
   const flow = { get: (k) => store[k], set: (k, v) => { store[k] = v; } };
   const fn = new Function("msg", "flow", node.func);
-  return (payload) => fn({ payload: structuredClone(payload) }, flow);
+  return (payload, topic) => fn({ payload: structuredClone(payload), topic }, flow);
 }
 
 const status = (slot, s, distance = 8.5, uptime = 12000) =>
@@ -56,8 +56,9 @@ test("Parking Summary counts available and occupied slots", () => {
   const msg = summary(status(2, "AVAILABLE"));
   assert.strictEqual(msg.available, 1);
   assert.strictEqual(msg.occupied, 1);
-  assert.match(msg.payload, /Unknown: 1/);
-  assert.doesNotMatch(msg.payload, /Alert/);
+  assert.strictEqual(msg.payload.unknown, 1);
+  assert.strictEqual(msg.payload.full, false);
+  assert.deepStrictEqual(msg.payload.slots.map((s) => s.status), ["OCCUPIED", "AVAILABLE", "UNKNOWN"]);
 });
 
 test("Parking Summary alerts when all slots are occupied", () => {
@@ -65,32 +66,54 @@ test("Parking Summary alerts when all slots are occupied", () => {
   [1, 2, 3].forEach((s) => summary(status(s, "OCCUPIED")));
   const msg = summary(status(3, "OCCUPIED"));
   assert.strictEqual(msg.occupied, 3);
-  assert.match(msg.payload, /All parking slots occupied/);
+  assert.strictEqual(msg.payload.full, true);
 });
 
 test("Parking Summary ignores unknown slots", () => {
   assert.strictEqual(makeFunction("Parking Summary")(status(9, "OCCUPIED")), null);
 });
 
-for (const slot of [1, 2, 3]) {
-  test(`Slot ${slot} colour follows the status`, () => {
-    const colour = (s) => {
-      const fn = new Function("msg", byName(`Set Slot ${slot} Status Colour`).func);
-      return fn({ payload: s }).ui_update.color;
-    };
-    assert.strictEqual(colour("OCCUPIED"), "#e53935");
-    assert.strictEqual(colour("AVAILABLE"), "#2e7d32");
-    assert.strictEqual(colour("SENSOR_ERROR"), "#717171");
-  });
-}
+test("Parking Summary keeps distance and when the status started", () => {
+  const summary = makeFunction("Parking Summary");
+  const first = summary(status(1, "OCCUPIED", 8.46)).payload.slots[0];
+  assert.strictEqual(first.distance, 8.5);
+  const heartbeat = summary(status(1, "OCCUPIED", 9)).payload.slots[0];
+  assert.strictEqual(heartbeat.since, first.since);
+  assert.ok(heartbeat.updated >= first.updated);
+  assert.strictEqual(summary(status(1, "SENSOR_ERROR", -1)).payload.slots[0].distance, null);
+  assert.strictEqual(summary(status(1, "<script>")).payload.slots[0].status, "UNKNOWN");
+});
 
-test("Dashboard count widgets show the counts, not the summary text", () => {
-  assert.strictEqual(byName("Available slots display").format, "{{msg.available}}");
-  assert.strictEqual(byName("Occupied slots display").format, "{{msg.occupied}}");
+test("Parking Summary tracks the ESP32 connection", () => {
+  const summary = makeFunction("Parking Summary");
+  const topic = "smartparking/system/connection";
+  assert.strictEqual(summary("OFFLINE", topic).payload.device, "OFFLINE");
+  assert.strictEqual(summary("garbage", topic), null);
+  assert.strictEqual(summary(status(2, "AVAILABLE")).payload.device, "ONLINE");
+});
+
+test("Live view template receives the summary", () => {
+  const view = byName("Live Parking View");
+  assert.strictEqual(view.type, "ui-template");
+  assert.ok(byName("Parking Summary").wires[0].includes(view.id));
+});
+
+test("Refresh button sends a non-retained REFRESH command", () => {
+  const button = byName("Refresh Button");
+  assert.strictEqual(button.payload, "REFRESH");
+  const out = flows.find((n) => n.id === button.wires[0][0]);
+  assert.strictEqual(out.type, "mqtt out");
+  assert.strictEqual(out.topic, "smartparking/command");
+  assert.strictEqual(out.retain, "false");
+});
+
+test("Recent activity shows the latest 10 logged rows", () => {
+  const msg = new Function("msg", byName("Query Recent Activity").func)({});
+  assert.match(msg.topic, /^SELECT .* FROM parking_logs ORDER BY id DESC LIMIT 10;$/);
 });
 
 test("Flow subscribes to all three slot status topics", () => {
-  const topics = flows.filter((n) => n.type === "mqtt in").map((n) => n.topic).sort();
+  const topics = flows.filter((n) => n.type === "mqtt in" && n.topic.endsWith("/status")).map((n) => n.topic).sort();
   assert.deepStrictEqual(topics, [1, 2, 3].map((s) => `smartparking/slot${s}/status`));
 });
 
