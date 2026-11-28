@@ -13,7 +13,7 @@ function makeFunction(name) {
   const store = {};
   const flow = { get: (k) => store[k], set: (k, v) => { store[k] = v; } };
   const fn = new Function("msg", "flow", node.func);
-  return (payload, topic) => fn({ payload: structuredClone(payload), topic }, flow);
+  return (payload, topic, retain = false) => fn({ payload: structuredClone(payload), topic, retain }, flow);
 }
 
 const status = (slot, s, distance = 8.5, uptime = 12000) =>
@@ -32,6 +32,29 @@ test("Prepare Live Parking Log skips repeated statuses but logs changes", () => 
   assert.strictEqual(prepare(status(1, "AVAILABLE", 30, 20000)), null);
   assert.ok(prepare(status(2, "AVAILABLE")));
   assert.ok(prepare(status(1, "OCCUPIED")));
+});
+
+test("Prepare Live Parking Log ignores retained messages replayed on connect", () => {
+  const prepare = makeFunction("Prepare Live Parking Log");
+  assert.strictEqual(prepare(status(1, "OCCUPIED"), undefined, true), null);
+  // The next live message with the same status is still logged.
+  assert.ok(prepare(status(1, "OCCUPIED")));
+});
+
+test("Status inputs mark only broker replays as retained", () => {
+  for (const input of flows.filter((n) => n.type === "mqtt in")) {
+    assert.strictEqual(input.rap, false, input.name);
+  }
+});
+
+test("Parking Summary marks retained messages as last known, not live", () => {
+  const summary = makeFunction("Parking Summary");
+  const replayed = summary(status(1, "OCCUPIED"), undefined, true).payload;
+  assert.strictEqual(replayed.slots[0].retained, true);
+  assert.strictEqual(replayed.device, "UNKNOWN");
+  const live = summary(status(1, "OCCUPIED")).payload;
+  assert.strictEqual(live.slots[0].retained, false);
+  assert.strictEqual(live.device, "ONLINE");
 });
 
 test("Prepare Live Parking Log rejects invalid messages", () => {
