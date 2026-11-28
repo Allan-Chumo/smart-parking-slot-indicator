@@ -103,7 +103,7 @@
         "id": "c4bf36e9ddaccc60",
         "type": "mqtt-broker",
         "name": "Existing EMQX broker",
-        "broker": "\tbroker.emqx.io",
+        "broker": "broker.emqx.io",
         "port": 1883,
         "clientid": "nodered_smartparking_01",
         "autoConnect": true,
