@@ -125,7 +125,10 @@ module.exports = {
      * See https://nodered.org/docs/security.html#generating-the-password-hash
      */
     // [Group 8 security fix] Login for the dashboard (served on the httpNode routes).
-    httpNodeAuth: {user: process.env.NR_DASHBOARD_USER || "viewer", pass: require("bcryptjs").hashSync(process.env.NR_DASHBOARD_PASSWORD, 10)},
+    // NR_DASHBOARD_PUBLIC=true removes this login so anyone can view the dashboard
+    // (used by the public deployment in deploy/). The editor always keeps its login.
+    httpNodeAuth: process.env.NR_DASHBOARD_PUBLIC === "true" ? undefined :
+        {user: process.env.NR_DASHBOARD_USER || "viewer", pass: require("bcryptjs").hashSync(process.env.NR_DASHBOARD_PASSWORD, 10)},
     //httpStaticAuth: {user:"user",pass:"$2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN."},
 
 /*******************************************************************************
@@ -154,7 +157,9 @@ module.exports = {
      * example, the following would only allow connections from the local machine.
      */
     // [Group 8 security fix] Only accept connections from this computer.
-    uiHost: "127.0.0.1",
+    // NR_HOST=0.0.0.0 is only for the Docker deployment, where Caddy (HTTPS) is the
+    // sole way in and Node-RED's port is not published.
+    uiHost: process.env.NR_HOST || "127.0.0.1",
 
     /** The maximum size of HTTP request that will be accepted by the runtime api.
      * Default: 5mb
@@ -171,7 +176,8 @@ module.exports = {
      * The following property can be used to specify a different root path.
      * If set to false, this is disabled.
      */
-    //httpAdminRoot: '/admin',
+    // The public deployment sets NR_ADMIN_ROOT=/admin so the site root can open the dashboard.
+    httpAdminRoot: process.env.NR_ADMIN_ROOT || "/",
 
     /** The following property can be used to add a custom middleware function
      * in front of all admin http routes. For example, to set custom http

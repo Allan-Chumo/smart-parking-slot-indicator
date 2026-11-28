@@ -1,0 +1,16 @@
+# Caddy gets and renews a free HTTPS certificate for {$DOMAIN} automatically.
+{$DOMAIN} {
+	encode gzip
+
+	# The home page opens the dashboard. The editor is at /admin.
+	redir / /dashboard/page1
+
+	reverse_proxy node-red:1880
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

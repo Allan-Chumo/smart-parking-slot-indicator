@@ -47,6 +47,18 @@ Click a sensor and drag its distance below 50 cm. The red LED lights, the LCD ch
 
 No Wokwi? Run `npm run simulate` in `node-red/` to send test messages instead.
 
+### The dashboard
+
+- **Live Status:** a card per slot (green = available, red = occupied, orange = sensor fault) with the distance and how long the slot has been in that state, the Available / Occupied / Occupancy / Total counters, and an alert when the car park is full or a sensor fails. A slot that has sent nothing for 30 s (the ESP32 repeats every 10 s) shows **No signal** and is not counted.
+- **Refresh from sensors:** sends `REFRESH` to `smartparking/command`, so the ESP32 re-sends every slot.
+- **System & Security:** ESP32 connection, number of rejected messages and the last security alert.
+- **Recent Activity:** the last 10 status changes from `parking_logs`.
+- **Analytics:** usage per slot from the database.
+
+### Put it online
+
+To host the dashboard on a server with HTTPS so it can be opened from anywhere, see [deploy/README.md](deploy/README.md).
+
 ## Project structure
 
 | Folder | What is in it |
@@ -55,6 +67,7 @@ No Wokwi? Run `npm run simulate` in `node-red/` to send test messages instead.
 | `node-red/` | Node-RED flow, secure settings, `.env` template, test and attack tool |
 | `database/` | Database schema and sample data |
 | `tests/` | Unit, integration and Wokwi tests |
+| `deploy/` | Public hosting: Docker Compose with Caddy (HTTPS) and Node-RED |
 | `docs/` | Full project report and system architecture design |
 
 ## How the pieces talk
@@ -78,7 +91,7 @@ The broker is public, so anyone can connect to it. The system protects itself li
 - **Signed messages:** every message carries an HMAC-SHA256 signature. Node-RED rejects messages that are unsigned, changed, or signed with the wrong key.
 - **No replays:** every message has a sequence number, so an old message sent again is rejected.
 - **Safe database writes:** values are checked and passed to SQL as parameters, never pasted into the query.
-- **Logins:** the Node-RED editor and the dashboard need a password, and Node-RED only accepts connections from the same computer.
+- **Logins:** the Node-RED editor and the dashboard need a password, and Node-RED only accepts connections from the same computer. The public deployment in `deploy/` keeps the editor login, puts HTTPS in front, and can make the dashboard public (`NR_DASHBOARD_PUBLIC=true`).
 - **Audit:** rejected messages are counted on the dashboard and saved in the `security_events` table.
 
 Secrets are never committed: `sketch/secrets.h` and `node-red/.env` are listed in `.gitignore`.

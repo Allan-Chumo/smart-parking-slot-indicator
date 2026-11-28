@@ -1,0 +1,48 @@
+# Public deployment: Caddy (HTTPS) -> Node-RED (dashboard + SQLite).
+# From this folder: cp .env.example .env, fill it in, then: docker compose up -d --build
+services:
+  node-red:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      SMARTPARKING_HMAC_SECRET: ${SMARTPARKING_HMAC_SECRET:?Set SMARTPARKING_HMAC_SECRET in deploy/.env}
+      SLOT_COUNT: ${SLOT_COUNT:-3}
+      NR_CREDENTIAL_SECRET: ${NR_CREDENTIAL_SECRET:?Set NR_CREDENTIAL_SECRET in deploy/.env}
+      NR_ADMIN_USER: ${NR_ADMIN_USER:-admin}
+      NR_ADMIN_PASSWORD: ${NR_ADMIN_PASSWORD:?Set NR_ADMIN_PASSWORD in deploy/.env}
+      NR_DASHBOARD_PUBLIC: ${NR_DASHBOARD_PUBLIC:-false}
+      NR_DASHBOARD_USER: ${NR_DASHBOARD_USER:-viewer}
+      NR_DASHBOARD_PASSWORD: ${NR_DASHBOARD_PASSWORD:-}
+      LOAD_SAMPLE_DATA: ${LOAD_SAMPLE_DATA:-false}
+      # Listen inside the container network so Caddy can reach Node-RED. The port is not
+      # published, so Caddy is the only way in. The editor moves to /admin.
+      NR_HOST: 0.0.0.0
+      NR_ADMIN_ROOT: /admin
+    volumes:
+      - node-red-data:/data
+    expose:
+      - "1880"
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on:
+      - node-red
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/.env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  node-red-data:
+  caddy-data:
+  caddy-config:
