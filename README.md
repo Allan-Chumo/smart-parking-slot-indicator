@@ -19,6 +19,7 @@ HC-SR04 sensors -> ESP32 (Wokwi) --MQTT--> broker.emqx.io --> Node-RED --> SQLit
 | `node-red/flows.json` | Node-RED flow: MQTT inputs, dashboard, SQLite logging |
 | `database/schema.sql` | `parking_logs` table and the duplicate-status trigger |
 | `database/seed.sql` | Data recorded during test runs on 2026-11-21 (cleaned) |
+| `deploy/` | Public hosting: Docker Compose with Caddy (HTTPS) and Node-RED |
 | `docs/` | Analytics report, database notes, screenshots |
 | `tests/unit/` | Database tests (Python) and Node-RED function tests (JavaScript) |
 | `tests/integration/` | System integration tests: real MQTT broker + Node-RED + SQLite in Docker |
@@ -53,6 +54,10 @@ Requires Node-RED 4 with `@flowfuse/node-red-dashboard@1.37.0` and `node-red-nod
 - **ESP32 connection:** shows `online` / `offline` from `smartparking/system/connection`. A slot with no reading for 30 s (the ESP32 republishes every 10 s) shows **No signal** and is left out of the counts.
 - **Refresh from sensors:** publishes `REFRESH` to `smartparking/command` so the ESP32 republishes every slot.
 - **Recent Activity:** the last 10 rows of `parking_logs`, refreshed after every insert and every 30 s.
+
+### Public hosting
+
+To put the dashboard on the internet with HTTPS and a password-protected editor, see [deploy/README.md](deploy/README.md).
 
 ## MQTT topics
 

@@ -1,0 +1,40 @@
+# Public deployment: Caddy (HTTPS) -> Node-RED (dashboard + SQLite).
+# Usage, from this folder: cp .env.example .env, edit .env, then: docker compose up -d --build
+services:
+  node-red:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      NODE_RED_ADMIN_USER: ${NODE_RED_ADMIN_USER:-admin}
+      NODE_RED_ADMIN_PASSWORD: ${NODE_RED_ADMIN_PASSWORD:?Set NODE_RED_ADMIN_PASSWORD in deploy/.env}
+      NODE_RED_CREDENTIAL_SECRET: ${NODE_RED_CREDENTIAL_SECRET:?Set NODE_RED_CREDENTIAL_SECRET in deploy/.env}
+      LOAD_SAMPLE_DATA: ${LOAD_SAMPLE_DATA:-false}
+    volumes:
+      - node-red-data:/data
+    # No published port: only Caddy can reach Node-RED.
+    expose:
+      - "1880"
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on:
+      - node-red
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/.env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  node-red-data:
+  caddy-data:
+  caddy-config:

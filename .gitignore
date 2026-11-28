@@ -5,3 +5,4 @@ sketch/build/
 tests/integration/.run/
 *.db
 .DS_Store
+deploy/.env
