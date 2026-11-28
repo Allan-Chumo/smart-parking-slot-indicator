@@ -85,9 +85,9 @@
   {
     "id": "9a00000000000001",
     "type": "ui-group",
-    "name": "Parking Slots",
+    "name": "Live Status",
     "page": "210376e7bd9319a2",
-    "width": 6,
+    "width": 12,
     "height": 1,
     "order": 1,
     "showTitle": true,
@@ -116,6 +116,20 @@
     "name": "Analytics (from database)",
     "page": "210376e7bd9319a2",
     "width": 12,
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "9a00000000000004",
+    "type": "ui-group",
+    "name": "Recent Activity",
+    "page": "210376e7bd9319a2",
+    "width": 6,
     "height": 1,
     "order": 3,
     "showTitle": true,
@@ -175,198 +189,6 @@
     "type": "sqlitedb",
     "db": "parking.db",
     "mode": "RW"
-  },
-  {
-    "id": "e700000000000005",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 4,
-    "width": 0,
-    "height": 0,
-    "name": "Slot 1 status",
-    "label": "Parking slot 1",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "20",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 100
-  },
-  {
-    "id": "e700000000000006",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 5,
-    "width": 0,
-    "height": 0,
-    "name": "Slot 2 status",
-    "label": "Parking slot 2",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "20",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 140
-  },
-  {
-    "id": "e700000000000007",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 6,
-    "width": 0,
-    "height": 0,
-    "name": "Slot 3 status",
-    "label": "Parking slot 3",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "20",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 180
-  },
-  {
-    "id": "e700000000000008",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 1,
-    "width": 0,
-    "height": 0,
-    "name": "Overview",
-    "label": "Overview",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "15",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 240
-  },
-  {
-    "id": "e700000000000009",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 2,
-    "width": 0,
-    "height": 0,
-    "name": "Available",
-    "label": "Available slots",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "18",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 280
-  },
-  {
-    "id": "e70000000000000a",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 3,
-    "width": 0,
-    "height": 0,
-    "name": "Occupied",
-    "label": "Occupied slots",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "18",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 320
-  },
-  {
-    "id": "e70000000000000b",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 7,
-    "width": 0,
-    "height": 0,
-    "name": "Occupancy rate",
-    "label": "Occupancy rate",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "18",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 360
-  },
-  {
-    "id": "e70000000000000c",
-    "type": "ui-text",
-    "group": "9a00000000000001",
-    "order": 8,
-    "width": 0,
-    "height": 0,
-    "name": "Alert",
-    "label": "Alert",
-    "format": "{{msg.payload}}",
-    "layout": "row-spread",
-    "style": true,
-    "font": "Arial,Arial,Helvetica,sans-serif",
-    "fontSize": "18",
-    "color": "#717171",
-    "wrapText": true,
-    "className": "",
-    "value": "payload",
-    "valueType": "msg",
-    "wires": [],
-    "z": "cd69ce63c01563ea",
-    "x": 1250,
-    "y": 400
   },
   {
     "id": "e70000000000000d",
@@ -473,7 +295,9 @@
     "sql": "",
     "name": "Write parking_logs",
     "wires": [
-      []
+      [
+        "f0a1000000000004"
+      ]
     ],
     "z": "cd69ce63c01563ea",
     "x": 1250,
@@ -506,66 +330,6 @@
     "z": "cd69ce63c01563ea",
     "x": 1250,
     "y": 640
-  },
-  {
-    "id": "f000000000000014",
-    "type": "function",
-    "name": "Show slot status",
-    "func": "// One output per slot (keep the number of outputs equal to SLOT_COUNT).\nconst p = msg.payload;\nconst colours = { AVAILABLE: \"#2e7d32\", OCCUPIED: \"#e53935\", SENSOR_ERROR: \"#ef6c00\", UNKNOWN: \"#717171\" };\nconst labels = { AVAILABLE: \"AVAILABLE\", OCCUPIED: \"OCCUPIED\", SENSOR_ERROR: \"SENSOR FAULT\", UNKNOWN: \"UNKNOWN\" };\n\nconst text = labels[p.status] + (p.distance_cm >= 0 ? \" (\" + p.distance_cm.toFixed(1) + \" cm)\" : \"\");\nconst out = new Array(node.outputCount).fill(null);\nout[p.slot - 1] = { payload: text, ui_update: { color: colours[p.status] } };\nreturn out;\n",
-    "outputs": 3,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "info": "",
-    "wires": [
-      [
-        "e700000000000005"
-      ],
-      [
-        "e700000000000006"
-      ],
-      [
-        "e700000000000007"
-      ]
-    ],
-    "z": "cd69ce63c01563ea",
-    "x": 950,
-    "y": 100
-  },
-  {
-    "id": "f000000000000015",
-    "type": "function",
-    "name": "Parking summary",
-    "func": "const SLOT_COUNT = Number(env.get(\"SLOT_COUNT\") || 3);\nconst states = flow.get(\"parkingStates\") || {};\nstates[msg.payload.slot] = msg.payload.status;\nflow.set(\"parkingStates\", states);\n\nlet available = 0, occupied = 0, faults = 0;\nfor (let s = 1; s <= SLOT_COUNT; s++) {\n    const st = states[s] || \"UNKNOWN\";\n    if (st === \"AVAILABLE\") available++;\n    else if (st === \"OCCUPIED\") occupied++;\n    else if (st === \"SENSOR_ERROR\") faults++;\n}\nconst unknown = SLOT_COUNT - available - occupied - faults;\nconst rate = Math.round((occupied / SLOT_COUNT) * 1000) / 10;\n\nlet alert = \"No alerts\";\nlet alertColour = \"#2e7d32\";\nif (occupied === SLOT_COUNT) {\n    alert = \"All parking slots occupied\";\n    alertColour = \"#e53935\";\n} else if (faults > 0) {\n    alert = faults + \" sensor fault(s) - check the sensors\";\n    alertColour = \"#ef6c00\";\n}\n\nreturn [\n    { payload: \"Total \" + SLOT_COUNT + \" | Free \" + available + \" | Occupied \" + occupied +\n               \" | Fault \" + faults + \" | Unknown \" + unknown },\n    { payload: available },\n    { payload: occupied },\n    { payload: rate + \" %\" },\n    { payload: alert, ui_update: { color: alertColour } }\n];\n",
-    "outputs": 5,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "info": "",
-    "wires": [
-      [
-        "e700000000000008"
-      ],
-      [
-        "e700000000000009"
-      ],
-      [
-        "e70000000000000a"
-      ],
-      [
-        "e70000000000000b"
-      ],
-      [
-        "e70000000000000c"
-      ]
-    ],
-    "z": "cd69ce63c01563ea",
-    "x": 950,
-    "y": 300
   },
   {
     "id": "f000000000000016",
@@ -734,8 +498,7 @@
     "info": "Rejects unsigned, forged, modified, replayed or malformed messages.",
     "wires": [
       [
-        "f000000000000014",
-        "f000000000000015",
+        "f0a1000000000001",
         "f000000000000016",
         "db0000000000001a"
       ],
@@ -976,7 +739,8 @@
     "payloadType": "date",
     "wires": [
       [
-        "f000000000000027"
+        "f000000000000027",
+        "f0a1000000000004"
       ]
     ],
     "z": "cd69ce63c01563ea",
@@ -1061,6 +825,169 @@
     "z": "cd69ce63c01563ea",
     "x": 230,
     "y": 880
+  },
+  {
+    "id": "f0a1000000000001",
+    "type": "function",
+    "z": "cd69ce63c01563ea",
+    "name": "Live view model",
+    "func": "// Builds the data for the \"Live Parking View\" template from verified status messages.\nconst SLOT_COUNT = Number(env.get(\"SLOT_COUNT\") || 3);\nconst now = Date.now();\nconst p = msg.payload;\nconst slots = flow.get(\"liveSlots\") || {};\nconst previous = slots[p.slot] || {};\n\nslots[p.slot] = {\n    status: p.status,\n    distance: p.distance_cm >= 0 ? Math.round(p.distance_cm * 10) / 10 : null,\n    updated: now,\n    // When this status started, as seen by Node-RED (heartbeats keep the original time).\n    since: previous.status === p.status && previous.since ? previous.since : now,\n    // Retained copy replayed by the broker when Node-RED connects: last known, not live.\n    retained: msg.retain === true\n};\nflow.set(\"liveSlots\", slots);\n\nconst list = [];\nfor (let s = 1; s <= SLOT_COUNT; s++) {\n    list.push(Object.assign(\n        { slot: s, status: \"UNKNOWN\", distance: null, updated: null, since: null, retained: false },\n        slots[s]\n    ));\n}\nmsg.payload = { slots: list, total: SLOT_COUNT, generated: now };\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 950,
+    "y": 240,
+    "wires": [
+      [
+        "f0a1000000000002"
+      ]
+    ]
+  },
+  {
+    "id": "f0a1000000000002",
+    "type": "ui-template",
+    "z": "cd69ce63c01563ea",
+    "group": "9a00000000000001",
+    "page": "",
+    "ui": "",
+    "name": "Live Parking View",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"sp\">\n    <div class=\"sp-head\">\n      <span class=\"sp-muted\">{{ lastUpdateText }}</span>\n    </div>\n\n    <div v-if=\"full\" class=\"sp-alert sp-alert-full\">\n      <v-icon>mdi-alert</v-icon> All parking slots are occupied\n    </div>\n    <div v-else-if=\"count('error') > 0\" class=\"sp-alert sp-alert-fault\">\n      <v-icon>mdi-alert-circle-outline</v-icon> {{ count('error') }} sensor fault(s) - check the sensors\n    </div>\n\n    <div class=\"sp-counts\">\n      <div class=\"sp-count sp-c-available\"><div class=\"sp-n\">{{ count('available') }}</div><div>Available</div></div>\n      <div class=\"sp-count sp-c-occupied\"><div class=\"sp-n\">{{ count('occupied') }}</div><div>Occupied</div></div>\n      <div class=\"sp-count\"><div class=\"sp-n\">{{ rate }}%</div><div>Occupancy</div></div>\n      <div class=\"sp-count\"><div class=\"sp-n\">{{ p.total }}</div><div>Total slots</div></div>\n    </div>\n\n    <div class=\"sp-slots\">\n      <div v-for=\"s in p.slots\" :key=\"s.slot\" class=\"sp-slot\" :class=\"'sp-s-' + view(s).key\">\n        <div class=\"sp-slot-top\">\n          <span class=\"sp-slot-name\">Slot {{ s.slot }}</span>\n          <span class=\"sp-badge\">{{ view(s).label }}</span>\n        </div>\n        <v-icon size=\"56\" class=\"sp-icon\">{{ view(s).icon }}</v-icon>\n        <div class=\"sp-meta\">{{ distanceText(s) }}</div>\n        <div class=\"sp-meta\">{{ ageText(s) }}</div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { now: Date.now(), timer: null };\n  },\n  computed: {\n    p() {\n      const d = (this.msg && this.msg.payload) || {};\n      const total = d.total || 3;\n      const slots = d.slots || Array.from({ length: total }, (_, i) => ({ slot: i + 1, status: 'UNKNOWN' }));\n      return { slots: slots, total: total };\n    },\n    full() {\n      return this.count('occupied') === this.p.total;\n    },\n    rate() {\n      return Math.round(this.count('occupied') / this.p.total * 1000) / 10;\n    },\n    lastUpdateText() {\n      const times = this.p.slots.filter(s => !s.retained).map(s => s.updated || 0);\n      const last = Math.max.apply(null, [0].concat(times));\n      return last ? 'Last reading ' + this.ago(last) : 'Waiting for sensor data...';\n    }\n  },\n  mounted() {\n    this.timer = setInterval(() => { this.now = Date.now(); }, 1000);\n  },\n  unmounted() {\n    clearInterval(this.timer);\n  },\n  methods: {\n    // Counted in the browser so readings that go stale stop counting.\n    count(key) {\n      return this.p.slots.filter(s => this.view(s).key === key).length;\n    },\n    stale(s) {\n      // The ESP32 repeats its status every 10 s, so 30 s of silence means the reading is old.\n      return !!s.updated && (s.retained || this.now - s.updated > 30000);\n    },\n    view(s) {\n      if (this.stale(s)) return { key: 'stale', label: 'No signal', icon: 'mdi-wifi-off' };\n      return {\n        AVAILABLE: { key: 'available', label: 'Available', icon: 'mdi-parking' },\n        OCCUPIED: { key: 'occupied', label: 'Occupied', icon: 'mdi-car' },\n        SENSOR_ERROR: { key: 'error', label: 'Sensor fault', icon: 'mdi-alert-circle-outline' }\n      }[s.status] || { key: 'unknown', label: 'Unknown', icon: 'mdi-help-circle-outline' };\n    },\n    distanceText(s) {\n      return s.distance === null || s.distance === undefined ? 'Distance: --' : 'Distance: ' + s.distance + ' cm';\n    },\n    ageText(s) {\n      if (!s.updated) return 'No reading yet';\n      if (s.retained) return 'Last known: ' + String(s.status).toLowerCase().replace('_', ' ');\n      if (this.stale(s)) return 'Last reading ' + this.ago(s.updated);\n      const prefix = { OCCUPIED: 'Occupied for ', AVAILABLE: 'Free for ' }[s.status] || 'For ';\n      return prefix + this.duration(s.since);\n    },\n    duration(t) {\n      const sec = Math.max(0, Math.round((this.now - t) / 1000));\n      if (sec < 60) return sec + ' s';\n      const min = Math.floor(sec / 60);\n      if (min < 60) return min + ' min';\n      return Math.floor(min / 60) + ' h ' + (min % 60) + ' min';\n    },\n    ago(t) {\n      return this.duration(t) + ' ago';\n    }\n  }\n};\n</script>\n\n<style>\n.sp { width: 100%; font-family: inherit; }\n.sp-head { display: flex; justify-content: flex-end; margin-bottom: 8px; }\n.sp-muted { color: #6b6b76; font-size: 0.9rem; }\n.sp-alert { display: flex; align-items: center; gap: 8px; padding: 10px 14px; margin-bottom: 12px; border-radius: 6px; color: #fff; font-weight: 600; }\n.sp-alert-full { background: #e53935; }\n.sp-alert-fault { background: #ef6c00; }\n.sp-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 12px; }\n.sp-count { padding: 12px; border-radius: 6px; background: #f4f4f7; text-align: center; color: #55555f; }\n.sp-n { font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: #1f1f24; }\n.sp-c-available .sp-n { color: #2e7d32; }\n.sp-c-occupied .sp-n { color: #e53935; }\n.sp-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }\n.sp-slot { padding: 14px; border-radius: 8px; border: 2px solid #d9d9e0; background: #fafafb; text-align: center; }\n.sp-slot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }\n.sp-slot-name { font-weight: 700; font-size: 1.1rem; }\n.sp-badge { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #fff; background: #8a8a94; }\n.sp-icon { margin: 6px 0; color: #8a8a94; }\n.sp-meta { color: #55555f; font-size: 0.9rem; }\n.sp-s-available { border-color: #2e7d32; background: #f1f8f2; }\n.sp-s-available .sp-badge { background: #2e7d32; }\n.sp-s-available .sp-icon { color: #2e7d32; }\n.sp-s-occupied { border-color: #e53935; background: #fdf1f0; }\n.sp-s-occupied .sp-badge { background: #e53935; }\n.sp-s-occupied .sp-icon { color: #e53935; }\n.sp-s-error { border-color: #ef6c00; background: #fff5eb; }\n.sp-s-error .sp-badge { background: #ef6c00; }\n.sp-s-error .sp-icon { color: #ef6c00; }\n.sp-s-stale { border-style: dashed; }\n</style>\n",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1250,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f0a1000000000003",
+    "type": "ui-button",
+    "z": "cd69ce63c01563ea",
+    "group": "9a00000000000001",
+    "name": "Refresh button",
+    "label": "Refresh from sensors",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "emulateClick": false,
+    "tooltip": "Ask the ESP32 to re-send every slot (limited to once per 5 s by the firmware)",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "refresh",
+    "iconPosition": "left",
+    "payload": "REFRESH",
+    "payloadType": "str",
+    "topic": "smartparking/command",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 950,
+    "y": 400,
+    "wires": [
+      [
+        "f0a1000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "f0a1000000000007",
+    "type": "mqtt out",
+    "z": "cd69ce63c01563ea",
+    "name": "Send command (TLS)",
+    "topic": "smartparking/command",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "c4bf36e9ddaccc60",
+    "x": 1250,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "f0a1000000000004",
+    "type": "function",
+    "z": "cd69ce63c01563ea",
+    "name": "Recent activity query",
+    "func": "// Runs on start, every 30 s and after each write to parking_logs.\nmsg.topic = \"SELECT datetime(timestamp, 'localtime') AS \\\"Time\\\", 'Slot ' || slot AS \\\"Slot\\\", status AS \\\"Status\\\", CASE WHEN distance_cm >= 0 THEN printf('%.1f cm', distance_cm) ELSE '-' END AS \\\"Distance\\\" FROM parking_logs ORDER BY id DESC LIMIT 10\";\nmsg.payload = [];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 520,
+    "y": 1000,
+    "wires": [
+      [
+        "f0a1000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "f0a1000000000005",
+    "type": "sqlite",
+    "z": "cd69ce63c01563ea",
+    "mydb": "c06f58ba20dd9c39",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Read recent activity",
+    "x": 750,
+    "y": 1000,
+    "wires": [
+      [
+        "f0a1000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "f0a1000000000006",
+    "type": "ui-table",
+    "z": "cd69ce63c01563ea",
+    "group": "9a00000000000004",
+    "name": "Recent activity table",
+    "label": "Last 10 status changes",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "maxrows": 10,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": false,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "x": 1000,
+    "y": 1000,
+    "wires": [
+      []
+    ]
   },
   {
     "id": "9c0000000000002d",

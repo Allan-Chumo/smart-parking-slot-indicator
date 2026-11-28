@@ -1,5 +1,5 @@
 // Unit tests for the JavaScript inside the Node-RED function nodes (flow v2.0).
-// Run with: node --test tests/unit
+// Run with: node --test tests/unit/*.test.js
 const { test } = require("node:test");
 const assert = require("node:assert");
 const crypto = require("node:crypto");
@@ -116,36 +116,55 @@ test("Store skips repeated statuses and UNKNOWN, but stores changes and sensor f
 });
 
 // ---------------------------------------------------------------- dashboard
-test("Parking summary counts slots, rate and alerts", () => {
-  const summary = makeFunction("Parking summary");
-  summary(verified(1, "OCCUPIED"));
-  let [overview, available, occupied, rate, alert] = summary(verified(2, "AVAILABLE"));
-  assert.strictEqual(available.payload, 1);
-  assert.strictEqual(occupied.payload, 1);
-  assert.strictEqual(rate.payload, "33.3 %");
-  assert.match(overview.payload, /Unknown 1/);
-  assert.strictEqual(alert.payload, "No alerts");
-
-  summary(verified(2, "OCCUPIED"));
-  [, , occupied, rate, alert] = summary(verified(3, "OCCUPIED"));
-  assert.strictEqual(occupied.payload, 3);
-  assert.strictEqual(rate.payload, "100 %");
-  assert.match(alert.payload, /All parking slots occupied/);
-
-  [, , , , alert] = summary(verified(3, "SENSOR_ERROR", -1));
-  assert.match(alert.payload, /sensor fault/);
+test("Live view model lists every slot with status and distance", () => {
+  const live = makeFunction("Live view model");
+  live(verified(1, "OCCUPIED", 8.46));
+  const view = live(verified(3, "SENSOR_ERROR", -1)).payload;
+  assert.strictEqual(view.total, 3);
+  assert.deepStrictEqual(view.slots.map((s) => s.status), ["OCCUPIED", "UNKNOWN", "SENSOR_ERROR"]);
+  assert.strictEqual(view.slots[0].distance, 8.5);
+  assert.strictEqual(view.slots[2].distance, null, "-1 means no reading");
 });
 
-test("Slot status goes to the right widget with the right colour", () => {
-  const show = makeFunction("Show slot status");
-  const colours = { AVAILABLE: "#2e7d32", OCCUPIED: "#e53935", SENSOR_ERROR: "#ef6c00" };
-  for (const slot of [1, 2, 3]) {
-    for (const [status, colour] of Object.entries(colours)) {
-      const out = show(verified(slot, status, status === "SENSOR_ERROR" ? -1 : 8.5));
-      assert.strictEqual(outputIndex(out), slot - 1);
-      assert.strictEqual(out[slot - 1].ui_update.color, colour);
-    }
-  }
+test("Live view model keeps when a status started across heartbeats", () => {
+  const live = makeFunction("Live view model");
+  const first = live(verified(2, "AVAILABLE")).payload.slots[1];
+  const heartbeat = live(verified(2, "AVAILABLE", 30)).payload.slots[1];
+  assert.strictEqual(heartbeat.since, first.since);
+  assert.ok(heartbeat.updated >= first.updated);
+});
+
+test("Live view model marks retained copies as last known, not live", () => {
+  const live = makeFunction("Live view model");
+  assert.strictEqual(live({ ...verified(1, "OCCUPIED"), retain: true }).payload.slots[0].retained, true);
+  assert.strictEqual(live(verified(1, "OCCUPIED")).payload.slots[0].retained, false);
+});
+
+test("Verified status messages reach the live view and the database", () => {
+  const verify = byName(VERIFY);
+  const targets = verify.wires[0].map((id) => flows.find((n) => n.id === id).name);
+  assert.ok(targets.includes("Live view model"));
+  assert.ok(targets.includes(STORE));
+  const view = byName("Live Parking View");
+  assert.strictEqual(view.type, "ui-template");
+  assert.ok(byName("Live view model").wires[0].includes(view.id));
+});
+
+test("Refresh button sends a non-retained REFRESH over the TLS broker", () => {
+  const button = byName("Refresh button");
+  assert.strictEqual(button.payload, "REFRESH");
+  const out = flows.find((n) => n.id === button.wires[0][0]);
+  assert.strictEqual(out.type, "mqtt out");
+  assert.strictEqual(out.topic, "smartparking/command");
+  assert.strictEqual(out.retain, "false");
+  assert.strictEqual(out.broker, flows.find((n) => n.type === "mqtt-broker").id);
+});
+
+test("Recent activity shows the latest 10 rows in local time", () => {
+  const msg = makeFunction("Recent activity query")({});
+  assert.match(msg.topic, /datetime\(timestamp, 'localtime'\)/);
+  assert.match(msg.topic, /FROM parking_logs ORDER BY id DESC LIMIT 10$/);
+  assert.ok(byName("Write parking_logs").wires[0].includes(byName("Recent activity query").id));
 });
 
 test("Security events are counted and stored with a parameterised query", () => {
